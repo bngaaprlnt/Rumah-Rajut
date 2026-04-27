@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rumah Rajut</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff0f5;
+}
+
+/* HEADER */
+header {
+    background: #ff69b4;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* BANNER FOTO */
+.banner {
+    background: url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf') center/cover;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.banner h1 {
+    background: rgba(255,105,180,0.7);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* PRODUK */
+.produk {
+    padding: 30px;
+    text-align: center;
+}
+
+.produk-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    width: 200px;
+    border-radius: 10px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+button {
+    background: #ff69b4;
+    color: white;
+    border: none;
+    padding: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+/* SECTION */
+.section {
+    padding: 30px;
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+    background: #ff69b4;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Rumah Rajut</h2>
+    <nav>
+        <a href="#">Beranda</a>
+        <a href="#produk">Produk</a>
+        <a href="#keranjang">Keranjang</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#kontak">Kontak</a>
+    </nav>
+</header>
+
+<!-- BANNER -->
+<div class="banner">
+    <h1>Cardigan Rajut Stylish & Nyaman</h1>
+</div>
+
+<!-- PRODUK -->
+<div class="produk" id="produk">
+    <h2>Produk Kami</h2>
+    <div class="produk-list">
+
+        <div class="card">
+            <img src="https://saywoodstudio.co.uk/cdn/shop/files/Saywood-Frida-Chunky-Knit-Cardigan-Pink-_475-www.saywoodstudio.co.uk.jpg?v=1763838336" alt="">
+            <h3>Cardigan Pink</h3>
+            <p>Rp120.000</p>
+            <button onclick="tambah('Cardigan Pink')">Tambah</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images-cdn.ubuy.co.in/6374e0759081cb3b041b2c42-taylor-swift-women-39-s-long-sleeves.jpg" alt="">
+            <h3>Cardigan Putih</h3>
+            <p>Rp130.000</p>
+            <button onclick="tambah('Cardigan Putih')">Tambah</button>
+        </div>
+
+        <div class="card">
+            <img src="https://www.russ.co.id/cdn/shop/files/ginee_20240806152357228_8012634947_800x.jpg?v=1739794577" alt="">
+            <h3>Cardigan Cream</h3>
+            <p>Rp125.000</p>
+            <button onclick="tambah('Cardigan Cream')">Tambah</button>
+        </div>
+
+        <div class="card">
+            <img src="https://id-test-11.slatic.net/p/958f497d758949ea144ede96a70c6565.jpg" alt="">
+            <h3>Cardigan Soft Pink</h3>
+            <p>Rp135.000</p>
+            <button onclick="tambah('Cardigan Soft Pink')">Tambah</button>
+        </div>
+
+        <div class="card">
+            <img src="https://pix.toco.id/resize/w:700,h:700,fit:cover,f:webp,q:85/toco/afe29738-1ae2-4f6f-a812-bf7b6c4601de-c145e217-3b2c-443a-abfb-44b4ce2858a5-insta_assets_crop_72D22688-1CE5-413A-AAC2-1862DE499B27-15154-000005084B1985B0.jpg?s=e7deaca008aae76fd0bef935d1b6e4591bde1b237243da84a280e2a8e6c356c5" alt="">
+            <h3>Cardigan Premium</h3>
+            <p>Rp150.000</p>
+            <button onclick="tambah('Cardigan Premium')">Tambah</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- KERANJANG -->
+<div class="section" id="keranjang">
+    <h2>Keranjang</h2>
+    <ul id="list"></ul>
+</div>
+
+<!-- TENTANG -->
+<div class="section" id="tentang">
+    <h2>Tentang Kami</h2>
+    <p>Rumah Rajut adalah usaha yang menyediakan cardigan rajut handmade dengan desain modern, nyaman, dan cocok untuk semua kalangan.</p>
+</div>
+
+<!-- KONTAK -->
+<div class="section" id="kontak">
+    <h2>Kontak & Alamat</h2>
+    <p>Jl. Rajut Indah No.10, Bandung</p>
+    <p>WhatsApp: +62 812-1439-4425</p>
+</div>
+
+<footer>
+    <p>© 2026 Rumah Rajut</p>
+</footer>
+
+<script>
+let keranjang = [];
+
+function tambah(nama) {
+    keranjang.push(nama);
+    tampil();
+}
+
+function tampil() {
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+    keranjang.forEach(item => {
+        let li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+    });
+}
+</script>
+
+</body>
+</html>
